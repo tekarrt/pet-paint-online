@@ -8,8 +8,19 @@ const aWss = WSServer.getWss()
 const PORT = process.env.PORT || 5000
 
 app.ws('/', (ws, req) => {
-    ws.on('message', (msg) => {
-        msg = JSON.parse(msg)
+    ws.on('message', (raw) => {
+        let msg;
+        try {
+            msg = JSON.parse(raw)
+        } catch (e) {
+            // Ignore malformed JSON to prevent server crashes
+            return
+        }
+
+        if (!msg || typeof msg.method !== 'string') {
+            return
+        }
+
         switch (msg.method) {
             case "connection":
                 connectionHeandler(ws, msg)
