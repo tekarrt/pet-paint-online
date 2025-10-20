@@ -49,6 +49,14 @@ const Canvas = observer(() => {
                 Brush.draw(ctx, figure.x, figure.y)
                 break
 
+            case "eraser": {
+                const prevStrokeStyle = ctx.strokeStyle
+                ctx.strokeStyle = 'white'
+                Brush.draw(ctx, figure.x, figure.y)
+                ctx.strokeStyle = prevStrokeStyle
+                break
+            }
+
             case "finish":
                 ctx.beginPath()
                 break
